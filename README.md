@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org/)
 [![MCP](https://img.shields.io/badge/Protocol-MCP-purple.svg)](https://modelcontextprotocol.io/)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/nhminhhh-zalo-mcp-u6xnfs?variant=verified&v=86f81f5b8a26aa2b9ab7af48f673c400)](https://m8ven.ai/mcp/nhminhhh-zalo-mcp-u6xnfs?s=readme)
 
 A production-ready **Model Context Protocol (MCP)** server for **Zalo Official Account (OA)** and **Zalo Notification Service (ZNS)**. Built in TypeScript with strict Zod validation, automatic OAuth v4 token refresh, retry resilience, MCP resources, and prompt templates.
 
