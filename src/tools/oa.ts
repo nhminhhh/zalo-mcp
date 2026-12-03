@@ -5,25 +5,43 @@ import type { ZaloOaInfo } from "../types/zalo.js";
 import { executeTool } from "./helpers.js";
 
 export function registerOaTools(server: McpServer, client: ZaloClient): void {
-  server.tool(
+  server.registerTool(
     "zalo_get_oa_info",
-    "Retrieve profile information for the authenticated Zalo Official Account (OA), including OA ID, name, verification status, category, and follower count.",
-    {},
+    {
+      description:
+        "Retrieve profile information for the authenticated Zalo Official Account (OA), including OA ID, name, verification status, category, and follower count.",
+      inputSchema: z.object({}),
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
+    },
     async () =>
       executeTool(async () => {
         return client.request<ZaloOaInfo>("/v2.0/oa/getoa", { method: "GET" });
       })
   );
 
-  server.tool(
+  server.registerTool(
     "zalo_refresh_token",
-    "Refresh the Zalo OA access token using OAuth v4. Uses ZALO_OA_REFRESH_TOKEN by default or an optional refresh_token override.",
     {
-      refresh_token: z
-        .string()
-        .min(1)
-        .optional()
-        .describe("Optional OAuth v4 refresh token override. Defaults to ZALO_OA_REFRESH_TOKEN."),
+      description:
+        "Refresh the Zalo OA access token using OAuth v4. Uses ZALO_OA_REFRESH_TOKEN by default or an optional refresh_token override.",
+      inputSchema: {
+        refresh_token: z
+          .string()
+          .min(1)
+          .optional()
+          .describe("Optional OAuth v4 refresh token override. Defaults to ZALO_OA_REFRESH_TOKEN."),
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     async ({ refresh_token }) =>
       executeTool(async () => {
